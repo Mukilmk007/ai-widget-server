@@ -14,14 +14,14 @@
   "type": "commonjs",
   "dependencies": {
     "@prisma/adapter-better-sqlite3": "^7.9.1",
-    "@prisma/client": "^7.9.1",
+    "@prisma/client": "^6.19.3",
     "better-sqlite3": "^13.0.3",
     "cors": "^2.8.6",
     "express": "^5.2.1",
     "multer": "^2.2.0",
     "openai": "^7.4.0",
     "pdf-parse": "^2.4.5",
-    "prisma": "^7.9.1"
+    "prisma": "^6.19.3"
   },
   "devDependencies": {
     "@types/cors": "^2.8.19",
