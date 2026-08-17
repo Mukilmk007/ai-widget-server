@@ -1,52 +1,80 @@
-import {Router} from "express";
+import { Router } from "express";
 import multer from "multer";
+import cloudinary from "../lib/cloudinary";
+import fs from "fs";
 
 const router = Router();
 
 
 const upload = multer({
-    dest:"uploads/logos/"
+  dest: "uploads/logos/"
 });
 
 
 router.post(
-    "/logo",
-    upload.single("logo"),
-    async(req,res)=>{
+  "/logo",
+  upload.single("logo"),
+  async (req, res) => {
+
+    try {
+
+      if (!req.file) {
+
+        return res.status(400).json({
+          error: "No logo uploaded"
+        });
+
+      }
 
 
-        try{
+      // Upload image to Cloudinary
+      const result =
+        await cloudinary.uploader.upload(
+          req.file.path,
+          {
+            folder: "ai-widget/logos"
+          }
+        );
 
 
-            if(!req.file){
-
-                return res.status(400).json({
-                    error:"No logo uploaded"
-                });
-
-            }
+      // Delete temporary local file
+      fs.unlink(
+        req.file.path,
+        () => {}
+      );
 
 
-            const logoUrl =
-            `http://localhost:4000/uploads/logos/${req.file.filename}`;
+      console.log(
+        "Cloudinary URL:",
+        result.secure_url
+      );
 
 
-            res.json({
-                logo:logoUrl
-            });
+      res.json({
 
+        logo: result.secure_url
 
-        }
-        catch(error){
-
-            res.status(500).json({
-                error:"Upload failed"
-            });
-
-        }
+      });
 
 
     }
+    catch(error) {
+
+      console.log(
+        "Cloudinary upload error:",
+        error
+      );
+
+
+      res.status(500).json({
+
+        error: "Upload failed"
+
+      });
+
+    }
+
+  }
 );
 
 
