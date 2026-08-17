@@ -1,0 +1,32 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model Agent {
+  id String @id
+
+  name String
+
+  widgetName String?
+
+  description String?
+
+  color String
+
+  font String
+
+  logo String?
+
+  llmProvider String
+
+  model String
+
+  systemPrompt String?
+
+  createdAt DateTime @default(now())
+}

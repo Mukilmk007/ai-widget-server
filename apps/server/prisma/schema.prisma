@@ -1,5 +1,5 @@
 generator client {
-  provider = "prisma-client"
+  provider = "prisma-client-js"
   output   = "../src/generated/prisma"
 }
 
@@ -14,7 +14,7 @@ model Agent {
   id String @id
 
   name String
-  
+
   widgetName String?
 
   description String?
