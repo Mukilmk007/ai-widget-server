@@ -1,0 +1,86 @@
+(function(){console.log(`WIDGET SCRIPT LOADED`);var e=class{host;shadow;config={color:`#2563eb`,font:`Arial`,logo:null,agentId:``};constructor(e){console.log(`WIDGET LOADED`),this.host=document.createElement(`div`),e?.color&&(this.config.color=e.color),e?.font&&(this.config.font=e.font),e?.logo&&(this.config.logo=e.logo),e?.agentId&&(this.config.agentId=e.agentId),console.log(`Initial Config:`,this.config),this.host.id=`ai-chat-widget`,this.host.style.cssText=`
+      all: initial;
+      position: fixed;
+      bottom: 0;
+      right: 0;
+      z-index: 999999;
+    `,this.shadow=this.host.attachShadow({mode:`open`});let t=document.createElement(`style`);t.textContent=`:host{all:initial;font-family:inherit;display:block}#chat-button{background:var(--widget-color,#2563eb);color:#fff;cursor:pointer;border:none;border-radius:50%;width:56px;height:56px;font-size:24px;position:fixed;bottom:24px;right:24px;box-shadow:0 4px 12px #0003}#chat-window{background:#fff;border-radius:12px;flex-direction:column;width:350px;height:500px;display:none;position:fixed;bottom:92px;right:24px;overflow:hidden;box-shadow:0 8px 30px #0003}#chat-header{background:var(--widget-color,#2563eb);color:#fff;justify-content:space-between;align-items:center;height:56px;padding:0 16px;font-size:16px;font-weight:700;display:flex}#close-button{color:#fff;cursor:pointer;background:0 0;border:none;font-size:24px}#chat-body{background:#f8fafc;flex:1;padding:16px;overflow-y:auto}.welcome-message{background:#fff;border-radius:10px;width:fit-content;padding:10px 12px;box-shadow:0 1px 3px #0000001a}#chat-input-area{background:#fff;border-top:1px solid #e5e7eb;gap:8px;padding:12px;display:flex}#chat-input-area input{border:1px solid #d1d5db;border-radius:8px;outline:none;flex:1;padding:10px}#send-button{color:#fff;cursor:pointer;background:#2563eb;border:none;border-radius:8px;width:42px}`,this.shadow.appendChild(t),document.body.appendChild(this.host),this.config.agentId?this.loadAgentConfig(this.config.agentId).then(()=>{this.render(),this.attachEvents()}):(this.render(),this.attachEvents())}async loadAgentConfig(e){try{console.log(`Fetching Agent:`,e);let t=await(await fetch(`http://localhost:4000/api/agents/${e}`)).json();console.log(`Agent Data:`,t),this.config.color=t.color||this.config.color,this.config.font=t.font||this.config.font,this.config.logo=t.logo||this.config.logo,console.log(`Loaded Agent Config:`,this.config)}catch(e){console.log(`Failed to load agent config`,e)}}destroy(){this.host.remove()}render(){let e=document.createElement(`div`),t=this.config.logo?`
+      <img
+        src="${this.config.logo}"
+        style="
+          width:32px;
+          height:32px;
+          border-radius:50%;
+        "
+      />
+      `:`💬`;e.innerHTML=`
+
+
+      <button
+        id="chat-button"
+        style="${`
+      background:${this.config.color};
+      font-family:${this.config.font};
+    `}"
+        aria-label="Open chat"
+      >
+        ${t}
+      </button>
+
+
+
+      <div id="chat-window">
+
+        <div id="chat-header">
+
+          <span style="
+            font-family:${this.config.font};
+            font-size:30px;
+          ">
+            AI Assistant - Welcome
+          </span>
+
+
+          <button 
+            id="close-button"
+            aria-label="Close chat"
+          >
+            ×
+          </button>
+
+
+        </div>
+
+
+
+        <div id="chat-body">
+
+          <div class="welcome-message">
+
+            👋 Hello! How can I help you?
+
+          </div>
+
+        </div>
+
+
+
+        <div id="chat-input-area">
+
+          <input
+            type="text"
+            placeholder="Type a message..."
+          />
+
+
+          <button id="send-button">
+            ➤
+          </button>
+
+
+        </div>
+
+
+      </div>
+
+    `,this.shadow.appendChild(e)}attachEvents(){let e=this.shadow.querySelector(`#chat-button`),t=this.shadow.querySelector(`#close-button`),n=this.shadow.querySelector(`#chat-window`);e?.addEventListener(`click`,()=>{n&&(n.style.display=`flex`)}),t?.addEventListener(`click`,()=>{n&&(n.style.display=`none`)})}};window.AIChatWidget=new class{widget;init(t){this.widget&&this.widget.destroy(),this.widget=new e(t)}};var t=document.currentScript?.dataset.agentId;console.log(`Agent ID:`,t),window.AIChatWidget.init({agentId:t})})();
