@@ -5,7 +5,9 @@ console.log(
   process.env.OPENROUTER_API_KEY ? "FOUND" : "MISSING"
 );
 
-const openai = new OpenAI({
+const openrouter = new OpenAI({
   apiKey: process.env.OPENROUTER_API_KEY,
-  baseURL: "https://openrouter.ai/api/v1"
+  baseURL: "https://openrouter.ai/api/v1",
 });
+
+export { openrouter };
