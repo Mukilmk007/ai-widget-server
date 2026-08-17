@@ -25,6 +25,16 @@ router.post(
         });
 
       }
+      console.log({
+            cloud:
+                process.env.CLOUDINARY_CLOUD_NAME,
+
+            key:
+                process.env.CLOUDINARY_API_KEY ? "FOUND" : "MISSING",
+
+            secret:
+                process.env.CLOUDINARY_API_SECRET ? "FOUND" : "MISSING"
+            });
 
 
       // Upload image to Cloudinary
