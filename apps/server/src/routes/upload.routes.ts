@@ -38,13 +38,16 @@ router.post(
 
 
       // Upload image to Cloudinary
-      const result =
-        await cloudinary.uploader.upload(
-          req.file.path,
-          {
-            folder: "ai-widget/logos"
-          }
-        );
+     const result =
+            await cloudinary.uploader.upload(
+                req.file.path,
+                {
+                folder: "ai-widget/logos",
+                resource_type: "image"
+                }
+            );
+
+            console.log("Cloudinary upload success:", result.secure_url);
 
 
       // Delete temporary local file
@@ -68,21 +71,16 @@ router.post(
 
 
     }
-    catch(error) {
+   catch(error:any) {
 
-      console.log(
-        "Cloudinary upload error:",
-        error
-      );
+        console.log("Cloudinary full error:");
+        console.log(JSON.stringify(error, null, 2));
 
+        return res.status(500).json({
+            error: error.message
+        });
 
-      res.status(500).json({
-
-        error: "Upload failed"
-
-      });
-
-    }
+        }
 
   }
 );
