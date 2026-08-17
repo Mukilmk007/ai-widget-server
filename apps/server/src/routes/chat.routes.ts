@@ -401,15 +401,20 @@ If the answer is not available in the file, clearly say that.
         }
 
 
-        catch (error) {
+        catch (error: any) {
 
-          console.log(
+              console.log(
+                `${model} failed`
+              );
 
-            `${model} failed, trying next model`
+              console.log(
+                "OpenRouter Error:",
+                error?.response?.data ||
+                error?.message ||
+                error
+              );
 
-          );
-
-        }
+            }
 
       }
 
